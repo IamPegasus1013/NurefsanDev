@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nurefşan'ın Dijital Atölyesi | Fizik, Oyun & Siber</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Outfit:wght@300;500;700&family=Noto+Serif:ital,wght@0,400;0,700;1,400&family=Fira+Code:wght@400;600&family=Orbitron:wght@400;700&display=swap');
+        
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; color: #0f172a; scroll-behavior: smooth; }
+        .display-font { font-family: 'Outfit', sans-serif; }
+        .serif-font { font-family: 'Noto Serif', serif; }
+        .math-font { font-family: 'Times New Roman', Times, serif; font-style: italic; }
+        .cyber-font { font-family: 'Orbitron', sans-serif; }
+
+        /* Görünürlük Yönetimi */
+        .hidden-section { display: none !important; }
+        .visible-section { display: block !important; animation: fadeIn 0.5s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Maxwell & Fotonik Stilleri */
+        .chart-container { position: relative; width: 100%; height: 300px; }
+        .lumen-bg { background: radial-gradient(circle at center, #1e1b4b 0%, #0f172a 100%); color: #e2e8f0; }
+        .neon-text { text-shadow: 0 0 10px rgba(6, 182, 212, 0.7); }
+
+        /* SİBER BÖLÜM STİLLERİ */
+        .cyber-bg { background-color: #050505; background-image: linear-gradient(rgba(0, 255, 65, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 255, 65, 0.03) 1px, transparent 1px); background-size: 30px 30px; color: #e0e0e0; }
+        .cyber-card { background: rgba(10, 20, 10, 0.8); border: 1px solid #00ff41; box-shadow: 0 0 15px rgba(0, 255, 65, 0.1); transition: all 0.3s; }
+        .cyber-card:hover { box-shadow: 0 0 25px rgba(0, 255, 65, 0.4); transform: translateY(-5px); border-color: #fff; }
+        .osi-layer:hover { background-color: #003300; padding-left: 10px; border-left: 4px solid #00ff41; transition: 0.2s; }
+
+        /* Form Stilleri */
+        .input-field:focus { transform: scale(1.01); transition: 0.3s; }
+        
+        /* Aktif Sekme Stilleri (Maxwell İçin) */
+        .tab-active { border-bottom: 3px solid #d97706; color: #d97706; font-weight: 600; }
+        .tab-inactive { color: #78716c; border-bottom: 3px solid transparent; }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+    <!-- NAVİGASYON -->
+    <nav class="bg-white/95 backdrop-blur-md border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center gap-2 cursor-pointer group" onclick="showSection('home')">
+                    <div class="w-9 h-9 bg-slate-900 rounded-lg flex items-center justify-center text-white font-bold transition-transform group-hover:rotate-12">
+                        <span class="text-cyan-400">N</span>
+                    </div>
+                    <span class="text-xl font-bold text-slate-800 display-font">Nurefşan<span class="text-cyan-600">.Dev</span></span>
+                </div>
+                <div class="hidden md:flex space-x-1">
+                    <button onclick="showSection('home')" class="nav-btn px-4 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100 transition-all">Ana Sayfa</button>
+                    <button onclick="showSection('fotonik')" class="nav-btn px-4 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-indigo-50 hover:text-indigo-700 transition-all">Fotonik Bilimi</button>
+                    <button onclick="showSection('siber')" class="nav-btn px-4 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-green-50 hover:text-green-700 transition-all">Siber & Teknoloji</button>
+                    <button onclick="showSection('contact')" class="nav-btn px-4 py-2 rounded-lg text-sm font-bold text-white bg-slate-900 hover:bg-slate-800 transition-all shadow-md">İletişim</button>
+                </div>
+                <button class="md:hidden p-2 text-slate-600 hover:bg-slate-100 rounded-lg"><i class="fas fa-bars text-xl"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ANA İÇERİK -->
+    <main class="flex-grow w-full">
+        
+        <!-- 1. GİRİŞ (HOME) -->
+        <section id="section-home" class="visible-section w-full min-h-[85vh] flex flex-col justify-center items-center text-center p-6 bg-slate-50 relative overflow-hidden">
+            <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-5"></div>
+            <div class="max-w-6xl mx-auto relative z-10">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-white border border-slate-200 text-slate-600 text-xs font-bold tracking-widest mb-8 shadow-sm">PORTFOLYO 2025</span>
+                <h1 class="text-5xl md:text-7xl font-bold text-slate-900 mb-6 display-font tracking-tight">Fizik, Kod ve <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-600 to-green-600">Siber Evrenler</span></h1>
+                <p class="text-xl text-slate-600 mb-12 max-w-2xl mx-auto">Merhaba, ben Nurefşan. Fotonik biliminden psikolojik oyunlara, ağ protokollerinden blockchain teknolojisine uzanan dijital kütüphaneme hoş geldiniz.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto text-left">
+                    <div onclick="showSection('fotonik')" class="cursor-pointer group bg-gradient-to-br from-indigo-900 to-slate-900 p-8 rounded-2xl shadow-xl hover:shadow-2xl border border-indigo-500/30 transition-all relative overflow-hidden h-full">
+                        <div class="absolute top-0 right-0 p-6 opacity-10 group-hover:opacity-20 transition-opacity"><i class="fas fa-lightbulb text-9xl text-indigo-400"></i></div>
+                        <h3 class="text-2xl font-bold text-white mb-2">Fotonik Bilimi</h3>
+                        <p class="text-indigo-200 mb-4">Lumen oyunu ve Maxwell denklemlerinin derinlemesine teorik analizi.</p>
+                        <span class="text-indigo-400 font-bold text-sm">Keşfet &rarr;</span>
+                    </div>
+                    <div onclick="showSection('siber')" class="cursor-pointer group bg-black p-8 rounded-2xl shadow-xl hover:shadow-2xl hover:shadow-green-500/20 border border-green-500/30 transition-all relative overflow-hidden h-full">
+                        <div class="absolute top-0 right-0 p-6 opacity-10 group-hover:opacity-20 transition-opacity"><i class="fas fa-network-wired text-9xl text-green-500"></i></div>
+                        <h3 class="text-2xl font-bold text-white mb-2 cyber-font">Siber & Teknoloji</h3>
+                        <p class="text-green-100/70 mb-4">Ağ protokolleri (OSI/TCP) ve Blockchain teknolojisi incelemeleri.</p>
+                        <span class="text-green-500 font-bold text-sm">Sisteme Gir &rarr;</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. FOTONİK BİLİMİ (Lumen & Maxwell) -->
+        <section id="section-fotonik" class="hidden-section lumen-bg min-h-screen relative w-full pb-20">
+            <div class="absolute top-0 left-0 w-full h-full bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] opacity-10 pointer-events-none"></div>
+            
+            <!-- Alt Başlık Seçici -->
+            <div class="sticky top-16 z-40 bg-slate-900/80 backdrop-blur border-b border-indigo-900/50 shadow-lg">
+                <div class="max-w-5xl mx-auto flex justify-center">
+                    <button onclick="switchFotonikSubTab('lumen')" id="btn-sub-lumen" class="w-1/2 py-4 text-center font-bold text-cyan-300 border-b-2 border-cyan-500 bg-cyan-900/20 transition-all hover:bg-cyan-900/30"><i class="fas fa-gamepad mr-2"></i> OYUN: LUMEN</button>
+                    <button onclick="switchFotonikSubTab('maxwell')" id="btn-sub-maxwell" class="w-1/2 py-4 text-center font-bold text-amber-300 border-b-2 border-transparent hover:bg-amber-900/20 transition-all opacity-70 hover:opacity-100"><i class="fas fa-book mr-2"></i> TEORİ: MAXWELL</button>
+                </div>
+            </div>
+
+            <!-- ALT BÖLÜM:Lumen: Işığın Unuttuğu Tavşan(OYUN) -->
+            <div id="sub-lumen" class="max-w-6xl mx-auto px-4 py-12 relative z-10 animate-fade-in">
+                <div class="text-center mb-12">
+                    <span class="text-cyan-400 font-mono text-xs tracking-widest uppercase border border-cyan-800 px-3 py-1 rounded bg-cyan-900/30">Lumen: Işığın Unuttuğu Tavşan</span>
+                    <h2 class="text-5xl md:text-7xl font-bold mt-4 mb-4 display-font text-white neon-text">LuMEn</h2>
+                    <p class="text-slate-400 mt-4 max-w-2xl mx-auto">"Işık sadece yolu gösterir, ama görmek zihnin işidir."</p>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                    <div class="lg:col-span-8 space-y-6">
+                        <div class="bg-slate-900/80 p-6 rounded-xl border border-indigo-500/30">
+                            <h4 class="text-xl font-bold text-cyan-300 mb-3">Hikaye Teması</h4>
+                            <p class="text-slate-300">Lumen, deney laboratuvarında doğmuş, <strong>fotonik sinir modülüne</strong>sahip bir tavşan. Deneyler sırasında yaşadığı travmalar, onu gerçeklikten koparmıştır. Artık ışığı sadece fiziksel değil, bilinçsel bir varlık olarak algılamaktadır. Oyuncu, Lumen’in zihninde yolculuk yaparak hem geçmişini hem de içsel çatışmalarını çözmeye çalışır.</p>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="bg-slate-900/60 p-4 rounded-lg border-l-4 border-cyan-500"><h5 class="font-bold text-white"> Bölüm 1: Işıkla Doğan Kırılma</h5><ul class="text-sm text-slate-400 list-disc list-inside mt-2"><li><li><strong>1.1 — Doğum Odası:</strong> Lumen ışığı tanrı gibi algılar.</li>
+    <li><strong>1.2 — Fotonik Modül:</strong> Beynine lazer modül takılır.</li>
+    <li><strong>1.3 — İlk Çatlak:</strong> Zihninde iki ses belirir.</li>
+    <li><strong>1.4 — Halüsinasyon:</strong> Duvarlar dalga gibi titrer.</li>
+    <li><strong>1.5 — İlk Kan:</strong> İlk canlıyı yanlışlıkla öldürür.</li>
+    <li><strong>1.6 — Işıkla Konuşma:</strong> Lazerle yazılar yazar.</li>
+</ul></div>
+                            <div class="bg-slate-900/60 p-4 rounded-lg border-l-4 border-purple-500"><h5 class="font-bold text-white"> Bölüm 2: Zihin Haritası</h5><ul class="text-sm text-slate-400 list-disc list-inside mt-2"><li><li><strong>2.1 — Spektrumun Altında:</strong> Zihin haritası açılır.</li>
+    <li><strong>2.2 — Kırmızı Lumen:</strong> Dürtüsel şiddet modu.</li>
+    <li><strong>2.3 — Mavi Lumen:</strong> Halüsinatif kaçış modu.</li>
+    <li><strong>2.4 — Yeşil Lumen:</strong> Mantıklı savunma modu.</li>
+    <li><strong>2.5 — Zihin Çöküşü:</strong> Modlar çatışır.</li>
+    <li><strong>2.6 — Dr. Umbra:</strong> Psikolog tavşanla diyalog.</li></ul></div>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-4 space-y-6">
+                        <div class="bg-black p-1 rounded-xl shadow-2xl border border-slate-700">
+                            <canvas id="photonicCanvas" width="300" height="300" class="w-full cursor-crosshair rounded-lg"></canvas>
+                            <div class="text-center text-xs text-slate-500 py-2">Demo: Aynalara tıkla.</div>
+                        </div>
+                        <div class="bg-slate-900 p-4 rounded-lg border border-slate-700 font-mono text-xs text-green-400">
+                            <p>const lumen = new Tavsan("Lumen");</p><p>lumen.modulTak("fotonik-lazer");</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ALT BÖLÜM: MAXWELL (DETAYLI TEORİ) -->
+            <div id="sub-maxwell" class="hidden animate-fade-in bg-stone-50 text-stone-900 min-h-screen">
+                <div class="bg-white border-b border-stone-200 py-3 mb-8">
+                    <div class="max-w-5xl mx-auto flex justify-center space-x-8">
+                        <button onclick="switchMaxwellInnerTab('teori')" id="tab-teori" class="tab-active px-1 pt-1 text-sm font-medium">Teorik Temeller</button>
+                        <button onclick="switchMaxwellInnerTab('dalga')" id="tab-dalga" class="tab-inactive px-1 pt-1 text-sm font-medium">Dalga Doğası</button>
+                        <button onclick="switchMaxwellInnerTab('radar')" id="tab-radar" class="tab-inactive px-1 pt-1 text-sm font-medium">Radar Teknolojisi</button>
+                    </div>
+                </div>
+
+                <div class="max-w-5xl mx-auto px-4 py-8">
+                    <!-- MAXWELL: TEORİ İÇERİĞİ -->
+                    <div id="content-teori" class="space-y-12">
+                        <div class="text-center mb-8"><h2 class="text-3xl font-bold text-stone-900 serif-font">Maxwell Denklemleri ve Matematiksel Temel</h2></div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="bg-white p-6 rounded-lg shadow-sm border-l-4 border-amber-500"><div class="text-xs font-semibold text-amber-600 mb-2">1. Gauss Yasası</div><div class="text-2xl math-font mb-2">∇ ⋅ E = 0</div></div>
+                            <div class="bg-white p-6 rounded-lg shadow-sm border-l-4 border-stone-400"><div class="text-xs font-semibold text-stone-600 mb-2">2. Manyetizma için Gauss</div><div class="text-2xl math-font mb-2">∇ ⋅ B = 0</div></div>
+                            <div class="bg-white p-6 rounded-lg shadow-sm border-l-4 border-amber-500"><div class="text-xs font-semibold text-amber-600 mb-2">3. Faraday Yasası</div><div class="text-2xl math-font mb-2">∇ × E = -∂B / ∂t</div></div>
+                            <div class="bg-white p-6 rounded-lg shadow-sm border-l-4 border-stone-400"><div class="text-xs font-semibold text-stone-600 mb-2">4. Ampere-Maxwell Yasası</div><div class="text-2xl math-font mb-2">∇ × B = μ₀ε₀ (∂E / ∂t)</div></div>
+                        </div>
+                        <!-- Türetim Adımları -->
+                        <div class="bg-white rounded-xl shadow-sm border border-stone-200 overflow-hidden">
+                            <div class="p-6 bg-stone-50 border-b border-stone-200"><h3 class="font-bold text-stone-800">Dalga Denklemine Türetim</h3><p class="text-sm text-stone-500">Adımları görmek için tıklayın.</p></div>
+                            <div class="p-4 cursor-pointer hover:bg-stone-50" onclick="toggleStep('step1')"><div class="font-semibold">Adım 1: Rotasyonel Alma</div><div id="step1" class="hidden mt-2 p-2 bg-stone-100 rounded math-font">∇ × (∇ × E) = ∇ × (-∂B/∂t)</div></div>
+                            <div class="p-4 cursor-pointer hover:bg-stone-50" onclick="toggleStep('step2')"><div class="font-semibold">Adım 2: Özdeşlik</div><div id="step2" class="hidden mt-2 p-2 bg-stone-100 rounded math-font">∇(∇⋅A) - ∇²A</div></div>
+                            <div class="p-4 cursor-pointer hover:bg-stone-50" onclick="toggleStep('step3')"><div class="font-semibold text-amber-700">Sonuç: Dalga Denklemi</div><div id="step3" class="hidden mt-2 p-2 bg-amber-50 rounded math-font">∇²E - μ₀ε₀ (∂²E/∂t²) = 0</div></div>
+                        </div>
+                        <!-- Hız Hesabı -->
+                        <div class="bg-stone-900 text-stone-100 p-8 rounded-xl shadow-lg text-center">
+                            <h3 class="text-2xl font-bold mb-4 text-amber-400">Işık Hızı (c)</h3>
+                            <p class="text-3xl math-font mb-4">v = 1 / √(μ₀ε₀)</p>
+                            <button onclick="document.getElementById('speed-result').classList.remove('hidden')" class="bg-amber-600 px-6 py-2 rounded-full font-bold">Hesapla</button>
+                            <div id="speed-result" class="mt-4 text-2xl text-green-400 hidden">≈ 299,792,458 m/s</div>
+                        </div>
+                    </div>
+
+                    <!-- MAXWELL: DALGA İÇERİĞİ -->
+                    <div id="content-dalga" class="hidden space-y-8">
+                        <div class="bg-white p-6 rounded-xl shadow-lg border border-stone-200">
+                            <h3 class="font-bold text-stone-800 mb-4">E ve B Alanları Faz Grafiği</h3>
+                            <div class="chart-container"><canvas id="waveChart"></canvas></div>
+                            <p class="text-center text-sm text-stone-400 mt-4">E (Sarı) ve B (Gri) alanları eş fazlıdır.</p>
+                        </div>
+                    </div>
+
+                    <!-- MAXWELL: RADAR İÇERİĞİ -->
+                    <div id="content-radar" class="hidden space-y-8">
+                        <div class="flex flex-col lg:flex-row gap-8">
+                            <div class="lg:w-1/3 bg-white p-6 rounded-xl border border-stone-200">
+                                <h3 class="font-bold text-stone-800 mb-4">Radar Kontrol</h3>
+                                <input type="range" id="targetDistSlider" min="50" max="250" value="150" class="w-full h-2 bg-stone-200 rounded-lg cursor-pointer accent-amber-600 mb-4">
+                                <button onclick="firePulse()" class="w-full bg-red-600 text-white py-3 rounded-lg font-bold shadow-md">Sinyal Gönder</button>
+                                <div id="radar-status" class="mt-4 text-sm font-mono text-stone-500">Durum: Hazır</div>
+                            </div>
+                            <div class="lg:w-2/3 bg-stone-800 rounded-xl p-4 flex justify-center">
+                                <canvas id="radarCanvas" width="400" height="400"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. SİBER & TEKNOLOJİ (Medium Yazıları) -->
+        <section id="section-siber" class="hidden-section cyber-bg min-h-screen py-20 w-full relative">
+            <div class="max-w-6xl mx-auto px-4 relative z-10">
+                <div class="text-center mb-16">
+                    <span class="text-green-500 font-mono text-xs border border-green-500 px-2 py-1">SYSTEM_ACCESS_GRANTED</span>
+                    <h2 class="text-4xl md:text-6xl font-bold mt-4 mb-4 cyber-font text-white">SİBER & TEKNO</h2>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                    
+                    <!-- KART 1: AĞ PROTOKOLLERİ -->
+                    <div class="cyber-card p-8 rounded-xl relative overflow-hidden group">
+                        <div class="absolute top-0 right-0 p-4 opacity-20 group-hover:opacity-40 transition-opacity"><i class="fas fa-network-wired text-8xl text-green-700"></i></div>
+                        <div class="relative z-10">
+                            <h3 class="text-xl font-bold text-white cyber-font mb-2">Ağ Protokolleri 101</h3>
+                            <div class="text-xs text-green-400 font-mono mb-4 border-b border-green-800 pb-2">OSI & TCP/IP'yi Anlamak</div>
+                            <div class="space-y-1 font-mono text-[10px] text-green-300 mb-6 bg-green-900/20 p-3 rounded">
+                                <div>[7] Application (HTTP/FTP)</div><div>[4] Transport (TCP/UDP)</div><div>[3] Network (IP)</div>
+                            </div>
+                            <p class="text-sm text-gray-400 mb-6">Verinin bir bilgisayardan diğerine giderken geçtiği 7 katmanlı OSI modeli ve TCP/IP mimarisi.</p>
+                            
+                            <!-- !!!!!!!!!!!! MEDIUM LINKI BURAYA !!!!!!!!!!!! -->
+                            <!-- Buraya href kısmına kendi Medium linkini yapıştır -->
+                            <a href="https://medium.com/@nur1013/a%C4%9F-protokolleri-101-osi-ve-tcp-ipyi-anlamak-437aa145ff42" target="_blank" class="inline-flex items-center text-black font-bold text-sm bg-green-500 hover:bg-white px-5 py-3 rounded transition-colors shadow-lg shadow-green-900/50">
+                                <i class="fab fa-medium mr-2"></i> Makaleyi Oku
+                            </a>
+                            <!-- !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! -->
+                        </div>
+                    </div>
+
+                    <!-- KART 2: BLOCKCHAIN -->
+                    <div class="cyber-card p-8 rounded-xl relative overflow-hidden group">
+                        <div class="absolute top-0 right-0 p-4 opacity-20 group-hover:opacity-40 transition-opacity"><i class="fas fa-link text-8xl text-green-700"></i></div>
+                        <div class="relative z-10">
+                            <h3 class="text-xl font-bold text-white cyber-font mb-2">Blockchain 101</h3>
+                            <div class="text-xs text-green-400 font-mono mb-4 border-b border-green-800 pb-2">Sıfırdan: Neden Ortaya Çıktı?</div>
+                            <div class="flex items-center gap-1 font-mono text-[10px] text-green-300 mb-6 bg-green-900/20 p-3 rounded overflow-hidden">
+                                <div class="border border-green-600 p-1 rounded">[HASH]</div><div class="h-px w-4 bg-green-600"></div><div class="border border-green-600 p-1 rounded">[HASH]</div>
+                            </div>
+                            <p class="text-sm text-gray-400 mb-6">Merkeziyetsizliğin tarihi, Bitcoin'in doğuşu ve "Güven Protokolü" olarak Blockchain.</p>
+                            
+                            <!-- !!!!!!!!!!!! MEDIUM LINKI BURAYA !!!!!!!!!!!! -->
+                            <!-- Buraya href kısmına kendi Medium linkini yapıştır -->
+                            <a href="https://medium.com/@nur1013/blockchain-101-s%C4%B1f%C4%B1rdan-65d01a00449b" target="_blank" class="inline-flex items-center text-black font-bold text-sm bg-green-500 hover:bg-white px-5 py-3 rounded transition-colors shadow-lg shadow-green-900/50">
+                                <i class="fab fa-medium mr-2"></i> Makaleyi Oku
+                            </a>
+                            <!-- !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. İLETİŞİM -->
+        <section id="section-contact" class="hidden-section min-h-screen flex items-center justify-center bg-slate-100 w-full py-20">
+            <div class="max-w-4xl w-full mx-auto px-4">
+                <div class="bg-white rounded-2xl shadow-2xl overflow-hidden flex flex-col md:flex-row">
+                    <div class="bg-slate-900 text-white p-10 md:w-2/5 flex flex-col justify-between">
+                        <div><h2 class="text-3xl font-bold display-font mb-6">İletişime Geç</h2><p class="text-slate-400 mb-8">Mesaj atabilirsin.</p></div>
+                    </div>
+                    <div class="p-10 md:w-3/5 bg-white">
+                        <form action="https://formspree.io/f/nurefsanhatak@gmail.com" method="POST" class="space-y-6">
+                            <div><label class="block text-sm font-bold text-slate-700 mb-2">Adın Soyadın</label><input type="text" name="name" required class="input-field w-full px-4 py-3 rounded-lg bg-slate-50 border border-slate-200 outline-none ring-1 ring-slate-900"></div>
+                            <div><label class="block text-sm font-bold text-slate-700 mb-2">Email</label><input type="email" name="email" required class="input-field w-full px-4 py-3 rounded-lg bg-slate-50 border border-slate-200 outline-none ring-1 ring-slate-900"></div>
+                            <div><label class="block text-sm font-bold text-slate-700 mb-2">Mesajın</label><textarea name="message" rows="4" required class="input-field w-full px-4 py-3 rounded-lg bg-slate-50 border border-slate-200 outline-none ring-1 ring-slate-900"></textarea></div>
+                            <button type="submit" class="w-full bg-slate-900 text-white font-bold py-4 rounded-lg hover:bg-slate-800 transition">Gönder</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-white border-t border-slate-200 py-8 text-center text-slate-500 text-sm mt-auto w-full"><p>© 2025 Nurefşan Habibe Atak</p></footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // --- 1. ANA SEKMELER ARASI GEÇİŞ ---
+        function showSection(sectionId) {
+            ['home', 'fotonik', 'siber', 'contact'].forEach(id => {
+                const el = document.getElementById('section-' + id);
+                if(el) { el.classList.add('hidden-section'); el.classList.remove('visible-section'); }
+            });
+            const target = document.getElementById('section-' + sectionId);
+            if(target) { target.classList.remove('hidden-section'); target.classList.add('visible-section'); }
+            
+            // Eğer Fotonik sekmesiyse varsayılan alt sekmeyi aç
+            if(sectionId === 'fotonik') { 
+                // Varsayılan olarak Lumen'i aç
+                if(document.getElementById('sub-lumen').classList.contains('hidden') && document.getElementById('sub-maxwell').classList.contains('hidden')){
+                    switchFotonikSubTab('lumen');
+                }
+            } else {
+                stopPhotonicGame();
+            }
+            window.scrollTo(0,0);
+        }
+
+        // --- 2. FOTONİK ALT SEKMELER (LUMEN vs MAXWELL) ---
+        function switchFotonikSubTab(tabId) {
+            const lumenSec = document.getElementById('sub-lumen');
+            const maxwellSec = document.getElementById('sub-maxwell');
+            const btnLumen = document.getElementById('btn-sub-lumen');
+            const btnMaxwell = document.getElementById('btn-sub-maxwell');
+
+            if(tabId === 'lumen') {
+                lumenSec.classList.remove('hidden'); maxwellSec.classList.add('hidden');
+                btnLumen.className = "w-1/2 py-4 text-center font-bold text-cyan-300 border-b-2 border-cyan-500 bg-cyan-900/20 transition-all opacity-100";
+                btnMaxwell.className = "w-1/2 py-4 text-center font-bold text-amber-300 border-b-2 border-transparent transition-all opacity-70 hover:opacity-100";
+                initPhotonicGame();
+            } else {
+                lumenSec.classList.add('hidden'); maxwellSec.classList.remove('hidden');
+                btnMaxwell.className = "w-1/2 py-4 text-center font-bold text-amber-300 border-b-2 border-amber-500 bg-amber-900/20 transition-all opacity-100";
+                btnLumen.className = "w-1/2 py-4 text-center font-bold text-cyan-300 border-b-2 border-transparent transition-all opacity-70 hover:opacity-100";
+                stopPhotonicGame();
+                drawRadar(); // Radarı başlat
+            }
+        }
+
+        // --- 3. MAXWELL İÇ SEKMELER (TEORİ - DALGA - RADAR) ---
+        function switchMaxwellInnerTab(tabId) {
+            ['teori', 'dalga', 'radar'].forEach(id => {
+                document.getElementById('content-' + id).classList.add('hidden');
+                document.getElementById('tab-' + id).className = "tab-inactive px-1 pt-1 text-sm font-medium cursor-pointer";
+            });
+            document.getElementById('content-' + tabId).classList.remove('hidden');
+            document.getElementById('tab-' + tabId).className = "tab-active px-1 pt-1 text-sm font-medium cursor-pointer";
+        }
+
+        // --- 4. MAXWELL FONKSİYONLARI ---
+        function toggleStep(stepId) { document.getElementById(stepId).classList.toggle('hidden'); }
+
+        // --- 5. DALGA GRAFİĞİ (CHART.JS) ---
+        document.addEventListener("DOMContentLoaded", function() {
+            const ctx = document.getElementById('waveChart').getContext('2d');
+            const labels = Array.from({length: 100}, (_, i) => i);
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [
+                        { label: 'E Alanı', data: labels.map(i => Math.sin(i * 0.1)), borderColor: '#d97706', borderWidth: 2, pointRadius: 0, tension: 0.4 },
+                        { label: 'B Alanı', data: labels.map(i => Math.sin(i * 0.1) * 0.8), borderColor: '#57534e', borderWidth: 2, borderDash: [5,5], pointRadius: 0, tension: 0.4 }
+                    ]
+                },
+                options: { responsive: true, maintainAspectRatio: false, scales: { x: {display: false}, y: {display: false} }, animation: false }
+            });
+            drawRadar();
+        });
+
+        // --- 6. RADAR SİMÜLASYONU ---
+        const radarCanvas = document.getElementById('radarCanvas');
+        const ctxRadar = radarCanvas.getContext('2d');
+        let radarAngle = 0; let pulseActive = false; let pulseRadius = 0; let returnPulseRadius = 0; let targetDetected = false;
+
+        function drawRadar() {
+            if(document.getElementById('sub-maxwell').classList.contains('hidden')) return;
+            ctxRadar.fillStyle = '#1c1917'; ctxRadar.fillRect(0, 0, 400, 400);
+            const cx = 200, cy = 200;
+            ctxRadar.strokeStyle = '#44403c'; ctxRadar.lineWidth = 1;
+            [50, 100, 150].forEach(r => { ctxRadar.beginPath(); ctxRadar.arc(cx, cy, r, 0, Math.PI*2); ctxRadar.stroke(); });
+            ctxRadar.beginPath(); ctxRadar.moveTo(cx, 0); ctxRadar.lineTo(cx, 400); ctxRadar.stroke();
+            ctxRadar.beginPath(); ctxRadar.moveTo(0, cy); ctxRadar.lineTo(400, cy); ctxRadar.stroke();
+
+            const dist = parseInt(document.getElementById('targetDistSlider').value);
+            const tx = cx + dist * Math.cos(Math.PI/4); const ty = cy + dist * Math.sin(Math.PI/4);
+            ctxRadar.fillStyle = '#ef4444'; ctxRadar.beginPath(); ctxRadar.arc(tx, ty, 6, 0, Math.PI*2); ctxRadar.fill();
+
+            radarAngle += 0.02; ctxRadar.save(); ctxRadar.translate(cx, cy); ctxRadar.rotate(radarAngle);
+            const grad = ctxRadar.createLinearGradient(0,0,150,0); grad.addColorStop(0, 'rgba(34, 197, 94, 0)'); grad.addColorStop(1, 'rgba(34, 197, 94, 0.4)');
+            ctxRadar.fillStyle = grad; ctxRadar.beginPath(); ctxRadar.moveTo(0,0); ctxRadar.arc(0,0,150,0,0.5); ctxRadar.fill(); ctxRadar.restore();
+
+            if(pulseActive) {
+                if(!targetDetected) {
+                    pulseRadius += 3; ctxRadar.strokeStyle = '#fbbf24'; ctxRadar.lineWidth = 2;
+                    ctxRadar.beginPath(); ctxRadar.arc(cx, cy, pulseRadius, 0, Math.PI*2); ctxRadar.stroke();
+                    if(Math.abs(pulseRadius - dist) < 5) { targetDetected = true; returnPulseRadius = dist; ctxRadar.fillStyle = '#fff'; ctxRadar.beginPath(); ctxRadar.arc(tx, ty, 10, 0, Math.PI*2); ctxRadar.fill(); }
+                } else {
+                    returnPulseRadius -= 3; ctxRadar.strokeStyle = '#ef4444';
+                    ctxRadar.beginPath(); ctxRadar.arc(cx, cy, returnPulseRadius, 0, Math.PI*2); ctxRadar.stroke();
+                    if(returnPulseRadius <= 0) { pulseActive = false; document.getElementById('radar-status').innerText = "HEDEF TESPİT EDİLDİ: " + dist + " km"; }
+                }
+            }
+            requestAnimationFrame(drawRadar);
+        }
+        function firePulse() { if(pulseActive) return; pulseActive = true; targetDetected = false; pulseRadius = 0; document.getElementById('radar-status').innerText = "SİNYAL GÖNDERİLİYOR..."; }
+
+        // --- 7. FOTONİK (LUMEN) SİMÜLASYONU ---
+        let pRunning = false; let mirrors = [{x: 150, y: 150, angle: 45}];
+        function initPhotonicGame() {
+            const canvas = document.getElementById('photonicCanvas'); const pCtx = canvas.getContext('2d'); pRunning = true;
+            canvas.onclick = (e) => {
+                const rect = canvas.getBoundingClientRect(); const x = e.clientX - rect.left; const y = e.clientY - rect.top;
+                if(Math.hypot(x - 150, y - 150) < 40) { mirrors[0].angle = (mirrors[0].angle + 45) % 360; }
+            };
+            function animate() {
+                if(!pRunning) return;
+                pCtx.fillStyle = '#000'; pCtx.fillRect(0, 0, 300, 300);
+                pCtx.strokeStyle = '#333'; pCtx.lineWidth = 1;
+                for(let i=0; i<300; i+=30) { pCtx.beginPath(); pCtx.moveTo(i,0); pCtx.lineTo(i,300); pCtx.stroke(); pCtx.beginPath(); pCtx.moveTo(0,i); pCtx.lineTo(300,i); pCtx.stroke(); }
+                
+                const targetHit = (mirrors[0].angle === 45 || mirrors[0].angle === 225);
+                pCtx.fillStyle = targetHit ? '#4ade80' : '#ef4444'; pCtx.shadowBlur = 15; pCtx.shadowColor = pCtx.fillStyle;
+                pCtx.beginPath(); pCtx.arc(150, 30, 8, 0, Math.PI*2); pCtx.fill(); pCtx.shadowBlur = 0;
+
+                pCtx.fillStyle = '#fff'; pCtx.beginPath(); pCtx.arc(30, 150, 4, 0, Math.PI*2); pCtx.fill();
+                
+                const m = mirrors[0]; pCtx.save(); pCtx.translate(m.x, m.y); pCtx.rotate(m.angle * Math.PI/180);
+                pCtx.strokeStyle = '#a855f7'; pCtx.lineWidth = 4; pCtx.beginPath(); pCtx.moveTo(-20,0); pCtx.lineTo(20,0); pCtx.stroke(); pCtx.restore();
+
+                pCtx.strokeStyle = '#fff'; pCtx.lineWidth = 2; pCtx.shadowBlur = 10; pCtx.shadowColor = '#fff';
+                pCtx.beginPath(); pCtx.moveTo(30, 150); pCtx.lineTo(150, 150);
+                if(targetHit) { pCtx.lineTo(150, 30); } else if(m.angle === 135 || m.angle === 315) { pCtx.lineTo(150, 270); } else { pCtx.lineTo(270, 150); }
+                pCtx.stroke(); pCtx.shadowBlur = 0;
+                requestAnimationFrame(animate);
+            }
+            animate();
+        }
+        function stopPhotonicGame() { pRunning = false; }
+    </script>
+</body>
+</html>
